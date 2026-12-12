@@ -40,6 +40,7 @@
 *.bak
 .~*.lock
 *.lock
+.vscode/
 
 # --- Python ---
 __pycache__/
