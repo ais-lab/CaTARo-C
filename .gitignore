@@ -54,3 +54,6 @@ __pycache__/
 !*.STL
 !*.step
 !*.STEP
+
+# Documentation figures are intentionally kept.
+!docs/images/*.png
