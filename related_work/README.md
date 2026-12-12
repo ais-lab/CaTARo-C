@@ -36,6 +36,9 @@ This survey compiles **14 peer-reviewed biomechanical, clinical, and care-roboti
 | :--- | :--- | :--- | :--- |
 | **Lee, Yamazoe & Lee / Wu et al. (2018–2019)** | CaTARo care-training robot | Angle–torque ($\text{Nm}$) mapping; pain threshold outside **90°–120°** elbow care zone; **0.42–0.73 Nm** friction benchmark | [lee_wu_2018_cataro_joint_torque.md](lee_wu_2018_cataro_joint_torque.md) |
 
+### E. 3D-Printed Surface Patterns for Reproducible Friction (`friction_texture/`)
+- Dedicated 8-paper survey covering dimples, radial/waffle/spiral clutch grooves, FDM raster/infill tribology, and bio-inspired hexagonal textures—plus the **3 best-fit candidates** for `Joint Module v2`: [friction_texture/README.md](friction_texture/README.md).
+
 ---
 
 ## 2. ROM Comparison: `joint_v1.py` vs. Elderly Literature

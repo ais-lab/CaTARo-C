@@ -8,6 +8,8 @@ Built in SolidCraft from the v1 STEP parts. Implements Section **2E** of [DESIGN
 
 **Rev D (catalogue spring + printed friction pack):** the series spring is now a stock **Samini 11-1340** compression spring (MonotaRO / MISUMI), and the felt liners are replaced by **printed friction discs with a raised pad pattern** whose radius sets the torque range (L / S / H). See [Spring and force analysis](#spring-and-force-analysis-rev-d) and [Printed friction pack](#printed-friction-pack-rev-d).
 
+**Rev D.1 (fit and retention fixes, `retention_v2.py`):** the spring now touches the follower at the minimum setting (pocket 0.6 → 0.5 mm); the D-shaft has a −X stop (a flange on the magnet sleeve bears on a new thrust land on the cap), so it can no longer slide toward the AS5600; and the D-bores of the hub and F discs are tightened to r 4.05 / flat 3.60, cutting the rotational play from ±13° (F discs) and ±3.5° (hub) to ±1.7°. See [Fit and retention (Rev D.1)](#fit-and-retention-rev-d1).
+
 ![v2 iso](preview_iso.png)
 
 *Section through the XY plane: cup and ball (right), friction pack, spring, threaded cam and cap with parent link (left), SG90 on top:*
@@ -92,7 +94,7 @@ Strains are root strains of a straight cantilever, ε = 1.5·t·δ/L² (t arm th
 
 ## Layout along the θ1 axis (x, mm)
 
-`+37.7` shaft tip in P1 blind hole · `±12` hub (D-bore) · `−30.9…−40` plain bearing in P2 · `−40` drum base face · `−40…−58` F1 S1 F2 S2 F3 S3 F4 (F 3 mm, S 2 mm) · `−58…−61` pressure plate (0.5 mm spring seat) · `−60.5…−75.5` Samini 11-1340 spring (15 mm, in seats on both ends) · `−75…−86` cam follower (M36 external, 0.6 mm spring pocket) · `−79…−87` cam ring (M36 internal + 44T) · `−87…−87.5` PTFE washer · `−87.5` drum end / cap face · `−87.5…−93.5` cap · `−93.5…−137.5` parent link (M4 torso hole). Snap pockets on the drum OD at `−79.2…−77`. SG90 at (y = 36.5, z = 0) behind the cap; pinion meshes through a window in the drum wall.
+`+37.7` shaft tip in P1 blind hole · `±12` hub (D-bore) · `−30.9…−40` plain bearing in P2 · `−40` drum base face · `−40…−58` F1 S1 F2 S2 F3 S3 F4 (F 3 mm, S 2 mm) · `−58…−61` pressure plate (0.5 mm spring seat) · `−60.5…−75.5` Samini 11-1340 spring (15 mm, in seats on both ends) · `−75…−86` cam follower (M36 external, 0.5 mm spring pocket) · `−79…−86.8` magnet sleeve (thrust flange `−86…−86.8`) · `−79…−87` cam ring (M36 internal + 44T) · `−87…−87.5` PTFE washer · `−87.5` drum end / cap face (thrust land to `−87.1`) · `−87.5…−93.5` cap · `−93.5…−137.5` parent link (M4 torso hole). Snap pockets on the drum OD at `−79.2…−77`. SG90 at (y = 36.5, z = 0) behind the cap; pinion meshes through a window in the drum wall.
 
 ## Parts
 
@@ -106,16 +108,17 @@ Strains are root strains of a straight cantilever, ε = 1.5·t·δ/L² (t arm th
 | `stl/P2v2_cup_with_drum.stl` | 1 | Cup −X half + drum (Ø61, 3 key slots, pinion window, 3 snap pockets, 3 optional M3 pilots). Print with the mating plane down so the drum stands upright. |
 | `stl/P3v2_ball_plusZ_snap.stl` | 1 | v1 ball +Z half + 2 internal snap ledges + 2 Ø2.2 release holes (screw holes kept). Mating plane down. |
 | `stl/P4v2_ball_minusZ_snap.stl` | 1 | v1 ball −Z half + 2 internal snap hooks (pilot holes kept). **Print on its side** (Z horizontal), turned so the 2 hooks are at the same height, tree supports. *Not* mating-plane down: the hooks stick 7 mm out past the mating plane, and standing up they would bend across the layers. |
-| `stl/P7v2_cap_parent_link.stl` | 1 | Cap + 3 snap hooks with thumb tabs + 3 optional M3 holes + parent link + AS5600 pocket with 2 snap latches + wire groove + SG90 pads with 2 snap clips and side stops. **Print on its side** (link axis X horizontal), servo pads on top (−Y side down), tree supports. All 7 snap arms then lie in the layers. (Rev C said "cap face down" — that stands the arms up across the layers, the weak direction.) |
-| `stl/P5v2_hub_Dbore.stl` | 1 | v1 hub with the printed X pins removed and an Ø8.2 D-bore |
+| `stl/P7v2_cap_parent_link.stl` | 1 | Cap + 3 snap hooks with thumb tabs + 3 optional M3 holes + parent link + AS5600 pocket with 2 snap latches + wire groove + SG90 pads with 2 snap clips and side stops + 0.4 mm thrust land (7 pads, r 12.2–15.6) around the AS5600 pocket (Rev D.1). **Print on its side** (link axis X horizontal), servo pads on top (−Y side down), tree supports. All 7 snap arms then lie in the layers. (Rev C said "cap face down" — that stands the arms up across the layers, the weak direction.) |
+| `stl/P5v2_hub_Dbore.stl` | 1 | v1 hub with the printed X pins removed and a D-bore r 4.05 / flat 3.60 (Rev D.1; was r 4.1). Ream or sand to a sliding fit on the shaft: the tighter it is, the less dead band. |
 | `stl/PS_printed_Dshaft_8.stl` | 1 | Ø8 D-shaft, 120.7 mm. Print **lying flat, flat side down, 100 % infill** (PLA is fine for strength — SF ≈ 2.5 in torsion — but brittle if the arm is knocked; PETG is tougher). Sand lightly to slide through the hub/discs. |
-| `stl/F_friction_disc_pattern_H.stl` | 4 | **Printed friction disc** (Rev D): Ø48 × 3, D-bore, 0.4 mm pad ring r 20.5–23.5 with 12 radial grooves on the +X face. **PETG.** Print flat, pads up, 0.2 mm layers, ironing on the pads. `_L` / `_S` files give the lower torque ranges (see [Printed friction pack](#printed-friction-pack-rev-d)). |
-| `stl/S_printed_disc_pattern_H.stl` | 3 | Ø49 × 2 + 3 tabs, Ø10 bore; same pad ring (H) on the +X face. **PLA.** Print flat, pads up, ironing on. |
-| `stl/PP_pressure_plate_pattern_H.stl` | 1 | Keyed (3 tabs); pad ring (H) on the +X face (toward F4); Ø13.6 × 0.5 spring seat on the −X face. **PLA.** Print pads up. |
-| `stl/CF_cam_follower_M36.stl` | 1 | Keyed flange + external M36×4 thread; Ø13.6 × 0.6 spring pocket with a floor ring (Ø9.2 bore) so the Ø13 spring has a full seat |
+| `stl/F_friction_disc_pattern_H.stl` | 4 | **Printed friction disc** (Rev D): Ø48 × 3, D-bore r 4.05 / flat 3.60 (Rev D.1), 0.4 mm pad ring r 20.5–23.5 with 12 radial grooves on the +X face (Pattern 1). **PETG.** Print flat, pads up, 0.2 mm layers, 100 % infill, concentric top infill. **`_W`** (Pattern 2, Waffle: r 19.0–23.5, 12 radial 1.0 mm grooves + 1 concentric 0.9 mm sub-groove = 24 pads) is tuned for thin damping grease / anti-stick-slip. |
+| `stl/S_printed_disc_pattern_H.stl` | 3 | Ø49 × 2 + 3 tabs, Ø10 bore; matching pad ring (`_H` / **`_W`**) on the +X face. **PLA** (or ABS; PETG with grease on `_W`). Print flat, pads up, concentric top infill. |
+| `stl/PP_pressure_plate_pattern_H.stl` | 1 | Keyed (3 tabs); matching pad ring (`_H` / **`_W`**) on the +X face (toward F4); Ø13.6 × 0.5 spring seat on the −X face. **PLA.** Print pads up. |
+| `stl/SP_printed_spring_PETG.stl` | 1 | **Optional 3D-printed PETG compression spring** (`spring_v2.py`; replaces bought Samini 11-1340): OD 36 / ID 30 / L 14.0 mm, 2 staggered 3-post flexure beam rings (`t = 1.4 mm`, `k ≈ 14.5 N/mm`, `~19.1 N` at 1.32 mm stroke, `ε_max ≈ 0.59 %`). Print flat on either end face (X vertical) in **PETG**, 100 % infill, 0.20 mm layers. |
+| `stl/CF_cam_follower_M36.stl` | 1 | Keyed flange + external M36×4 thread; Ø13.6 × 0.5 spring pocket (Rev D.1) with a floor ring (Ø9.2 bore) so the Ø13 spring has a full seat |
 | `stl/CR_cam_ring_gear44T_M36nut_involute.stl` | 1 | **44T m1 involute gear** (Rev C.2, `gears_v2.py`) + internal M36×4 thread with **0.3 mm printing clearance** (Rev C.3, `cam_thread_v2.py`). Print flat, 0.12–0.16 mm layers. Grease the thread. |
 | `stl/PG_pinion_29T_SG90_involute.stl` | 1 | **29T m1 involute pinion** (Rev C.2), Ø4.7 bore for the servo spline, plus an M2 screw. Print flat, 0.12–0.16 mm layers. |
-| `stl/MS_magnet_sleeve.stl` | 1 | Fits on the shaft end; Ø6 × 2.5 magnet pocket |
+| `stl/MS_magnet_sleeve.stl` | 1 | Fits on the shaft end; Ø6 × 2.5 magnet pocket; **Ø31.2 thrust flange** on the magnet end (Rev D.1), the shaft's −X stop. Print flange down. |
 | `stl/P6_child_link_v1_unchanged.stl` | 1 | Same as v1 |
 
 ### Fit-test dummies (print once, in any material, to check sizes before buying)
@@ -128,11 +131,12 @@ Strains are root strains of a straight cantilever, ε = 1.5·t·δ/L² (t arm th
 |---|---|---|
 | **Samini 11-1340** compression spring — SWP-A piano wire Ø1.6, OD 13, ID 9.8, free length 15, **14.0 N/mm** (±10 %), max deflection 7.6 mm, max load 105 N | 1 (buy 2) | Samini catalogue ([search](https://www.samini.co.jp/products/search_product/search.php)); sold on MonotaRO and MISUMI under the same number. Stainless alternative: **12-1340** (SUS304, same size, 11.5 N/mm → ≈ 15 N, H pads reach 0.8 N·m only for μ ≥ 0.33). Grease it lightly (piano wire rusts). |
 | PTFE washer 44 × 37 × 0.5 | 1 | Between the cam ring and the cap |
+| **Grease** (plastic-safe: PTFE- or silicone-based) | 1 small tube | **Required**: cam thread and both faces of the PTFE washer (dry, the servo needs ≈ 2× the torque, close to stall); a light coat on the steel spring. Keep it off the friction discs. |
 | AS5600 board (23 × 23) + Ø6 × 2.5 diametric magnet | 1 | I²C to the XIAO RP2040 |
 | SG90 (or **MG90S**, recommended) | 1 | Spline toward +X |
 | M2 × 6 screws (servo tabs; come with the servo) | 2 | **Optional** — the servo snaps in |
 | M3 × 10 screws (cap → drum) | 3 | **Optional** — the cap snaps on |
-| θ2 pack per side: felt washer 22 × 8.6 × 2, steel washer 22 × 8.6 × 1, wave spring Ø20/Ø12 × 5, shim 20 × 8.6 × 1 | 2 sets | Between the hub face (z = ±12) and the ball pole boss (z = ±21) |
+| θ2 pack per side: felt washer 22 × 8.6 × 2, steel washer 22 × 8.6 × 1, wave spring Ø20/Ø12 × 5, shim 20 × 8.6 × 1 | 2 sets | Between the hub face (z = ±12) and the ball pole boss (z = ±21). The nominal stack (2 + 1 + 5 + 1 = 9 mm) exactly fills the 9 mm gap, so the wave spring has **no preload at nominal**: buy shims in several thicknesses (e.g. 0.1 / 0.2 / 0.5 mm, ID 8.6) and stack them until the drag is right. |
 | v1 hardware: M3 × 20 × 3 (ball), M3 × 12 + nuts × 3 (cup) | | **Optional** — the halves snap together; add the screws for long-term use or high loads |
 
 ## Assembly order
@@ -141,7 +145,7 @@ Strains are root strains of a straight cantilever, ε = 1.5·t·δ/L² (t arm th
 2. Close P1v2 and P2v2 around the ball as in v1 step 4 until the 3 ear hooks click. *Optional:* add the 3 × M3 × 12 bolts and nuts.
 3. Slide the **printed D-shaft** in from the open drum end: through the P2 bearing, the ball slot and the hub D-bore, into the P1 blind hole.
 4. Inside the drum, stack F1, S1, F2, S2, F3, S3, F4 (F on the shaft flat, S tabs in the slots), then the pressure plate (pads toward F4), the spring (into the plate's seat) and the follower (spring in its pocket, tabs in the slots). All pads face +X (toward the cup). Run the pack dry; keep grease off the discs.
-5. Screw the cam ring onto the follower **until the spring is just touching** (minimum-preload end), add the PTFE washer, and push the magnet sleeve (with magnet) onto the shaft end.
+5. Screw the cam ring onto the follower **until the spring is just touching** (minimum-preload end), add the PTFE washer, and push the magnet sleeve (magnet in, flange toward the cap) onto the shaft end until it sits on the shaft's end face.
 6. Press the AS5600 into the cap pocket until both latches click, and route its wires through the groove. Line the 3 hooks up with the 3 drum pockets and **push the cap on until all 3 hooks click**. *Optional:* add 3 × M3 × 10. To remove: set the servo to minimum preload and lift the 3 thumb tabs.
 7. Push the servo onto the cap pads (between the side stops) until both clips click, with the pinion meshing through the window. **Before fitting the pinion,** set the servo to its minimum-preload end.
 
@@ -217,7 +221,8 @@ Not numbered (bought): 7 spring, 10 PTFE washer, 12 servo, 15 AS5600, 20 θ2 pac
 - **Spring part numbers:** an earlier note listed the Sunes CWS WP29.5P080N7 wave spring as MonotaRO 8278-0418. That listing could not be verified from here (MonotaRO blocks automated reading). If it exists as described, it would also fit (it sits on the flat faces outside the new seats), but Rev D is built and analysed for the Samini 11-1340.
 - **Cam thread fit (Rev C.3):** the Rev C.2 cam ring's internal thread was an exact copy of the follower's thread: 0.00–0.03 mm clearance, with the follower crest (r 18.00) 0.03 mm past the ring's root (r 17.97). Printed in PLA it could not be screwed on. `cam_thread_v2.py` rebuilds only the ring's thread (inside r 18.8; gear and body unchanged) around the unchanged follower: 0.35 mm axial per flank (0.30 mm normal to the 30° flank), ring bore r 15.83 → **16.1** and ring root r 17.97 → **18.3** (0.3 mm radial at crest and root). Thread engagement drops from 2.1 to 1.9 mm radial, still ample for ≤ 21 N. Checked in CadQuery: section clearance 0.27–0.29 mm all round; no overlap in the assembled pose or with the follower screwed 30°, 118° (full servo stroke) and 200° along the helix; no overlap with the pinion. If your printer still binds, raise `AX_CLR`/`RAD_CLR` by 0.05–0.1 and re-run; if it is sloppy, lower them. The old ring is kept in `step|stl/superseded/CR_cam_ring_RevC2_zero_thread_clearance.*` — do not print it.
 - **Gears (Rev C.2):** true involute teeth (m1, 20°) from `gears_v2.py`, with 0.3 mm total backlash and 0.35 mm tip clearance at the unchanged 36.5 mm centre distance. CadQuery mesh check through one full tooth pitch: no overlap; turning the pinion with the ring held shows ±0.6° free play before contact, as designed. The SolidCraft model keeps the old sketch-tooth bodies hidden (`OLD_*`); the files in `stl/superseded/` are those old gears — do not print them.
-- **Mesh files:** every STL in `stl/` was checked to be one watertight body; one or two zero-thickness slivers that the exporters left were removed. The cap STL is written by CadQuery from its STEP because SolidCraft's STL of it was not stitched.
+- **Mesh files:** every STL in `stl/` was checked to be one watertight body; one or two zero-thickness slivers that the exporters left were removed. The cap STL is written by CadQuery from its STEP because SolidCraft's STL of it was not stitched; the hub STL is written by SolidCraft because CadQuery's mesh of its imported pins is not stitched.
+- **Fit and retention (Rev D.1), checked in CadQuery and SolidCraft:** no overlaps between the changed parts (cap, magnet sleeve, follower, hub, F discs) and everything around them, including the cam ring, follower (also at full thread slack, −0.35 mm), PTFE washer, AS5600 board, magnet, spring, shaft and ball halves. The board's insertion path (23 × 23 box from the pocket to the cap face) meets only the two latch lips, as before. Magnet sleeve: 0.3 mm to the thrust land (touches at −0.31 mm), 0.48 mm to the follower floor ring, 0.5 mm radial to the cam ring bore, 2.1 mm to the board. The spring touches both seats (0 mm gap). D-bore play: computed by searching shaft rotation and offset in the bore (2D), not measured.
 - **θ1/θ2 range clearance of the new drum** was checked by geometry (the opening's latitude limits), **not by a motion sweep**.
 - **Only 2 ball snaps fit** (on opposite sides). They hold the halves for handling and the θ2 spring preload; for long-term use add the 3 column screws.
 - **Not applied yet** (Section 2D/2C): T1 narrowing, thicker cup wall, PETG shells and the θ3 collar. CadQuery now runs here (scratch virtualenv), so these can be added to `joint_v2_snaps.py` next.
@@ -250,7 +255,7 @@ Model: thread torque = F · r_m · (tan λ + μ/cos 30°) / (1 − μ/cos 30° �
 | | Value |
 |---|---|
 | Part | **Samini 11-1340**: SWP-A piano wire Ø1.6, OD 13, ID 9.8, free length 15.0 mm, 14.0 N/mm (catalogue tolerance ±10 %), total deflection 7.6 mm, max load 105 N |
-| Seats | Pressure plate: Ø13.6 × 0.5 mm counterbore. Follower: Ø13.6 × 0.6 mm pocket, with its bore narrowed to Ø9.2 for 2.9 mm behind the pocket so the spring end sits on a full ring (the old Ø13 bore was wider than the spring's ID). The 0.1 mm of extra length guarantees 0 N at the minimum setting. |
+| Seats | Pressure plate: Ø13.6 × 0.5 mm counterbore. Follower: Ø13.6 × 0.5 mm pocket (Rev D.1; was 0.6), with its bore narrowed to Ø9.2 for 3 mm behind the pocket so the spring end sits on a full ring (the old Ø13 bore was wider than the spring's ID). Floor to floor is exactly 15.0 mm, the spring's free length: it touches both seats at 0 N at the minimum setting. (Rev D left 0.1 mm of slack, which made the spring look detached in CAD and let it rattle.) |
 | Clearances | Spring ID to shaft: 0.9 mm radial (both ends are located, so it cannot drift onto the turning shaft). Follower floor ring: 0.6 mm to the shaft, 0.5 mm to the magnet sleeve. |
 | Stroke | 180° servo → 118.6° cam ring → **1.32 mm** (M36×4) |
 | Force at full stroke | 14.0 × 1.32 = **18.5 N** (16.6–20.3 N over the rate tolerance) |
@@ -294,7 +299,7 @@ So the pattern gives three **torque ranges**, picked at print time, and the serv
 **Geometry.**
 - **Pads:** a 3 mm wide, 0.4 mm high ring, cut by **12 radial grooves** (1.2 mm wide) that carry wear debris out of the contact.
 - **One patterned face per sliding pair, always the +X face** (toward the cup). Each F disc, S disc and the pressure plate prints with its pads on top and a flat bottom on the bed, so nothing overhangs. Going along the stack: drum base ↔ F1 pads, F1 back ↔ S1 pads, S1 back ↔ F2 pads, … F4 back ↔ plate pads.
-- **F discs** are new: Ø48 (was Ø44; 2 mm clear of the drum bore) × 3 mm = 2.6 core + 0.4 pads. D-bore r 4.15 with the flat at y 3.75 (0.15 mm clearance on the printed shaft).
+- **F discs** are new: Ø48 (was Ø44; 2 mm clear of the drum bore) × 3 mm = 2.6 core + 0.4 pads. D-bore r 4.05 with the flat at y 3.60 (Rev D.1; Rev D had r 4.15 / flat 3.75, which let the shaft turn ±13° in the discs before they gripped).
 - **S discs and the plate** keep their thickness; the 0.4 mm relief is cut into their +X face inside r 24.6, so their tabs and engraved numbers are untouched.
 - The stack length (x −40 to −61) is unchanged.
 
@@ -314,6 +319,18 @@ So the pattern gives three **torque ranges**, picked at print time, and the serv
 | Wear | 0.1 mm total wear lets the spring extend → −1.4 N (≈ −8 %) at the same servo angle | Recalibrate monthly; reprint the pads when the grooves are half gone |
 
 To make the L or S variant, or to regenerate the files, run `friction_discs_v2.py` (see [Files](#files)). Swapping the range means reprinting 4 F discs, 3 S discs and the plate. The felt layout is no longer modelled (the old carriers are hidden as `OLD_F*_felt_carrier` in the `.sc` and kept in `stl/superseded/`).
+
+## Fit and retention (Rev D.1)
+
+Three things looked wrong in the Rev D model. What each one was, and what changed:
+
+| Symptom | Cause | Rev D.1 |
+|---|---|---|
+| Spring does not touch the cam follower | The follower pocket was 0.6 mm deep, the plate seat 0.5 mm: 15.1 mm floor to floor for a 15.0 mm spring. The 0.1 mm was deliberate (0 N at the minimum setting) but left the spring loose. | Pocket 0.5 mm: floor to floor = free length, touching at 0 N. The spring stays centred by the two Ø13.6 seats (0.3 mm radial); the shaft limits any drift to 0.9 mm, and at L/D = 1.3 it cannot buckle. Deeper seats are not possible without making the plate or follower thicker: both seat faces are their print-bed faces. |
+| Cam ring does not touch the cap | By design. The ring turns (the servo drives it), so it is not fixed to the cap: the spring pushes the follower, the thread pushes the ring, and the ring presses the 0.5 mm PTFE washer against the cap face. Radially the ring is held only by the thread (0.3 mm clearance). | Unchanged. The pinion's tooth force pushes the ring *away* from the pinion, so the clearance shows up as a little extra backlash, never as binding. A centring spigot on the cap was tried and dropped: the follower's thread end leaves only 0.3 mm of the ring bore free above the cap, and the spigot would have tightened the 0.3 mm only to 0.2 mm. |
+| D-shaft has no stop | **Axial:** only a +X stop (shaft tip 0.3 mm from the bottom of the P1 blind hole). Toward −X nothing held it: the hub and the F discs slide on the D, so the shaft and magnet sleeve could slide about 1.4 mm until the magnet hit the AS5600 chip. The concept's "thrust shoulder on the shaft" was dropped in v2 and nothing replaced it. **Rotational:** the D-bores were loose: F discs r 4.15 / flat 3.75 → **±13°** of free turn before they grip (the radial slop adds to the flat gap); hub r 4.1 / flat 3.6 → ±3.5°. | **−X stop:** the magnet sleeve gets a flange (r 3.5–13.5 × 0.8 mm, stepping out to r 15.6 × 0.3 mm) and the cap a 0.4 mm thrust land (7 pads, r 12.2–15.6, cut around the AS5600 pocket, latch slots and wire groove so the board still drops in). The shaft end pushes on the sleeve floor, the flange stops on the land: end play 0.3 + 0.3 mm, and the magnet face stays at x −86.0 ± 0.3 (about 1.4 mm from the chip, taking a 1.5 mm SOIC-8 on the magnet side of the board). The stop is a sliding contact only when something pushes the shaft; the arm load is radial. **D-bores:** hub and F discs r 4.05 / flat 3.60 → ±1.7° nominal; a printed hole comes out slightly small, so ream or sand each to a sliding fit and the play drops further. |
+
+Replaced Rev D parts are kept in `step|stl/superseded/*_RevD.*`.
 
 ## Simulation and verification plan (paused)
 
@@ -338,6 +355,7 @@ Suggested order when resumed: (1) collision sweep, (2) MuJoCo joint model, (3) F
 - `friction_discs_v2.py` — CadQuery script for the printed friction pack (Rev D): F discs and the pad relief on the S discs and pressure plate, variants L / S / H: `python friction_discs_v2.py <out> step/pattern_base/S_printed_disc_unpatterned.step step/pattern_base/PP_pressure_plate_unpatterned.step [--no-numbers]`
 - `step/pattern_base/` — S disc and pressure plate without pads (input for `friction_discs_v2.py`)
 - `view_friction_disc_patterns.png` — the three F disc variants and an S disc
+- `retention_v2.py` — CadQuery script for the Rev D.1 fixes (follower pocket, cap thrust land, magnet-sleeve flange, hub D-bore); edits the four STEP files in place: `python retention_v2.py <step dir> <stl dir> <tools out dir>`. The F disc bore is set in `friction_discs_v2.py`. In the `.sc` the same changes are timeline features (`CF_spring_pocket_11-1340` 0.5, `MS_thrust_flange*`, `HubDSk` r 4.05, `Combine8` with `CapThrustLandTool`, `Fv2_pattern_H_D1`).
 - `cam_thread_v2.py` — CadQuery script that rebuilds the cam ring's internal thread with printing clearance around the follower (Rev C.3): `python cam_thread_v2.py <CF step> <CR step> <out> [--no-numbers]`. Run it **after** `gears_v2.py`: re-running `gears_v2.py` alone brings back the zero-clearance thread.
 - `stl/fit_test_dummies/` — printable size-test copies of the bought parts
 - `view_ear_hooks_C1.png` — the ear hooks and cheeks
