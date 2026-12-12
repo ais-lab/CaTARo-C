@@ -1,0 +1,55 @@
+# --- Photos / images ---
+*.png
+*.PNG
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.gif
+*.GIF
+*.heic
+*.HEIC
+*.webp
+*.bmp
+*.tif
+*.tiff
+
+# --- Video ---
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.avi
+*.mkv
+*.webm
+
+# --- Big binaries: slides, documents, archives, 3D scenes, recordings ---
+*.pdf
+*.pptx
+*.ppt
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.rar
+*.glb
+*.gltf
+*.rrd
+
+# --- CAD backups / editor lock files ---
+*.bak
+.~*.lock
+*.lock
+
+# --- Python ---
+__pycache__/
+*.pyc
+
+# --- Scraped directory-listing pages in the InMoov reference ---
+3dprint/inmoov_ref/**/*.html
+
+# STL and STEP files are intentionally kept.
+!*.stl
+!*.STL
+!*.step
+!*.STEP
